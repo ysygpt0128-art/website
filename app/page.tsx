@@ -27,10 +27,17 @@ const cardLayouts = [
   "md:col-span-5 lg:col-span-4",
 ];
 
+const rawBasePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const basePath =
+  rawBasePath && rawBasePath !== "/"
+    ? `/${rawBasePath.replace(/^\/+|\/+$/g, "")}`
+    : "";
+
 export default function Home() {
   const [locale, setLocale] = useState<Locale>("zh");
   const copy = site.locales[locale];
   const project = site.projects[0];
+  const avatarSrc = `${basePath}${site.avatar.src}`;
   const enabledSocials = useMemo(
     () => site.socials.filter((social) => social.enabled),
     [],
@@ -134,7 +141,7 @@ export default function Home() {
           <aside className="relative mx-auto w-full max-w-sm lg:max-w-none">
             <div className="relative overflow-hidden rounded-lg border border-white/10 bg-white/[0.05] p-3 shadow-2xl shadow-black/40 backdrop-blur-xl">
               <Image
-                src={site.avatar.src}
+                src={avatarSrc}
                 alt={site.avatar.alt[locale]}
                 width={1024}
                 height={1024}
